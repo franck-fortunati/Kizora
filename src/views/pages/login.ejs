@@ -1,0 +1,86 @@
+<section class="flex-1 flex items-center justify-center px-4 py-8">
+    <div class="w-full max-w-xl lg:max-w-6xl flex flex-col lg:flex-row border border-[#B91C1C] rounded-3xl overflow-hidden shadow-xl">
+        <div class="relative hidden lg:flex lg:w-3/5 flex-col justify-end">
+            <img src="/images/image-login.png" alt="image inscription" class="absolute inset-0 w-full h-full object-cover">
+            <div class="absolute inset-0 bg-linear-to-t from-[#151B40] via-[#303B80]/70 via-50% to-transparent"></div>
+            <div class="relative z-10 flex-1 flex flex-col justify-between text-white p-8">
+                <img src="/images/logo-blanc.png" alt="logo Kizora Blanc" class="w-40">
+                <div class="space-y-6">
+                    <div class="border-l-8 border-[#F40002] pl-4">
+                        <h2 class="text-3xl xl:text-4xl font-extrabold tracking-tight">Bienvenue sur Kizora</h2>
+                        <p class="leading-relaxed text-pretty w-full">Connecte toi pour retrouver tes favoris, suivre les dernières actualités et poursuivre ton exploration de l'univers de l'animation japonaise.</p>
+                    </div>
+                    <div class="text-lg font-bold leading-relaxed text-pretty space-y-2">
+                        <div class="flex space-x-3 items-center">
+                            <div class="w-10 h-10 flex items-center justify-center rounded-lg bg-[#FFEFD6] shadow-xl shrink-0">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart preview-icon text-[#B91C1C]">
+                                    <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />
+                                </svg>
+                            </div>
+                            <p>Retrouve tes animés en favoris</p>
+                        </div>
+                        <div class="flex space-x-3 items-center">
+                            <div class="w-10 h-10 flex items-center justify-center rounded-lg bg-[#FFEFD6] shadow-xl shrink-0">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-newspaper preview-icon text-[#B91C1C]">
+                                    <path d="M15 18h-5" />
+                                    <path d="M18 14h-8" />
+                                    <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2" />
+                                    <rect width="8" height="4" x="10" y="6" rx="1" />
+                                </svg>
+                            </div>
+                            <p>Consulte les dernières actualités</p>
+                        </div>
+                        <div class="flex space-x-3 items-center">
+                            <div class="w-10 h-10 flex items-center justify-center rounded-lg bg-[#FFEFD6] shadow-xl shrink-0">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-play preview-icon text-[#B91C1C]">
+                                    <path d="M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z" />
+                                    <circle cx="12" cy="12" r="10" />
+                                </svg>
+                            </div>
+                            <p>Explore les fiches, épisodes et personnages</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="registerForm w-full lg:w-2/5 bg-white p-6 sm:p-8">
+            <div class="text-center mb-6">
+                <h1 class="text-3xl font-extrabold tracking-tight">Connexion</h1>
+                <p class="text-sm leading-relaxed text-pretty text-[#6B625B]">Connecte toi à kizora et retrouve ton univers d'animés japonais !</p>
+            </div>
+            <% if (message) { %>
+                <div role="status" class="mb-6 p-4 bg-emerald-500/10 border-l-4 border-emerald-600 rounded-r-lg">
+                    <p class="text-sm font-medium text-emerald-700">
+                        <%= message %>
+                    </p>
+                </div>
+            <% } %>
+            <% if (error) { %>
+                <div role="alert" class="mb-6 p-4 bg-[#F40002]/10 border-l-4 border-[#B91C1C] rounded-r-lg">
+                    <p class="text-sm font-medium text-[#B91C1C]">
+                        <%= error %>
+                    </p>
+                </div>
+            <% } %>
+            <form action="/auth/login" method="POST" class="space-y-5">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <div class="flex flex-col">
+                    <label for="email" class="text-sm font-semibold mb-1">E-mail</label>
+                    <input type="email" id="email" name="email" required placeholder="nom@exemple.com" class="bg-[#FFEFD6] placeholder-[#6B625B] rounded-xl py-2 px-4 focus:outline-none focus:border-[#B91C1C] focus:ring-2 focus:ring-[#B91C1C] transition duration-150">
+                </div>
+                <div class="flex flex-col">
+                    <label for="password" class="text-sm font-semibold mb-1">Mot de passe</label>
+                    <input type="password" id="password" name="password" required placeholder="••••••••" class="bg-[#FFEFD6] placeholder-[#6B625B] rounded-xl py-2 px-4 focus:outline-none focus:border-[#B91C1C] focus:ring-2 focus:ring-[#B91C1C] transition duration-150">
+                </div>
+                <button type="submit" class="block mx-auto w-1/2 mt-6 bg-[#B91C1C] hover:bg-red-800 py-2 px-6 rounded-full text-white font-semibold cursor-pointer">Se connecter</button>
+            </form>
+            <div class="flex flex-col text-center mt-4">
+                <p>Pas encore de compte ?</p> 
+                <a href="/auth/register" class="font-semibold text-[#F40002] hover:text-[#B91C1C] transition">S'inscrire</a>
+            </div>
+        </div>
+    </div>
+</section>

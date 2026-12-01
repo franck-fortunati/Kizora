@@ -1,5 +1,15 @@
 import AppError from '../utils/AppError.js';
 
+export function isGuest (req, res, next) {
+    const userSession = req.session?.user;
+
+    if (userSession) {
+        return res.redirect('/')
+    };
+
+    return next();
+};
+
 export function isAuthenticated (req, res, next) {
     const userSession = req.session?.user;
 

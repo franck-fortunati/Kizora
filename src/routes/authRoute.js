@@ -1,4 +1,7 @@
 import express from 'express';
+import { registerValidation, loginValidation } from '../middlewares/validationMiddleware.js';
+import { isAuthenticated, isGuest } from '../middlewares/authMiddleware.js';
+import { loginLimiter, registerLimiter } from '../middlewares/rateLimitMiddleware.js';
 
 import {
     registerForm,
@@ -10,11 +13,11 @@ import {
 
 const router = express.Router();
 
-router.get('/register', registerForm);
-router.get('/login', loginForm);
+router.get('/register', isGuest, registerForm);
+router.get('/login', isGuest, loginForm);
 
-router.post('/register', register);
-router.post('/login', login);
-router.post('/logout', logout);
+router.post('/register', isGuest, registerLimiter, registerValidation, register);
+router.post('/login', isGuest, loginLimiter, loginValidation, login);
+router.post('/logout', isAuthenticated, logout);
 
 export default router;

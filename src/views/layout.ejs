@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="fr">
     <%- include('partials/head') %>
-    <body class="min-h-screen flex flex-col bg-[#FFF9F2] text-[#26211E]">
+    <body class="min-h-screen flex flex-col bg-[#FFF9F2] text-[#26211E] antialiased bg-[url('/images/background-2.png')] bg-cover bg-center bg-no-repeat bg-fixed">
         <%- include('partials/header') %>
-        <main class="flex-1">
+        <main class="flex-1 flex flex-col">
             <%- include(page) %>
         </main>
         <%- include('partials/footer') %>

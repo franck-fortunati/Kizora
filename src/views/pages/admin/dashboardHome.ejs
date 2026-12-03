@@ -1,0 +1,170 @@
+<div class="p-6 w-full space-y-6 ">
+    <div class="space-y-2">
+        <h1 class="font-bold text-4xl">Tableau de bord</h1>
+        <h3 class="text-[#6B625B]">Bienvenue dans l'espace d'administration</h3>
+    </div>
+    <section class="flex flex-col items-center">
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 w-full">
+            <div class="bg-white p-6 rounded-lg shadow-xl flex items-center justify-between">
+                <div class="flex flex-col gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="lucide lucide-users preview-icon text-[#B91C1C]">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                        <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+                        <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                        <circle cx="9" cy="7" r="4" />
+                    </svg>
+                    <p>Utilisateurs</p>
+                </div>
+                <p class="text-4xl font-bold"><%= users.length %></p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-xl flex items-center justify-between">
+                <div class="flex flex-col gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="lucide lucide-clapperboard preview-icon text-[#B91C1C]">
+                        <path d="m12.296 3.464 3.02 3.956" />
+                        <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" />
+                        <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                        <path d="m6.18 5.276 3.1 3.899" />
+                    </svg>
+                    <p>Animés</p>
+                </div>
+                <p class="text-4xl font-bold"><%= animes.length %></p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-xl flex items-center justify-between">
+                <div class="flex flex-col gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="lucide lucide-tags preview-icon text-[#B91C1C]">
+                        <path d="M13.172 2a2 2 0 0 1 1.414.586l6.71 6.71a2.4 2.4 0 0 1 0 3.408l-4.592 4.592a2.4 2.4 0 0 1-3.408 0l-6.71-6.71A2 2 0 0 1 6 9.172V3a1 1 0 0 1 1-1z" />
+                        <path d="M2 7v6.172a2 2 0 0 0 .586 1.414l6.71 6.71a2 2 0 0 0 3.191.193" />
+                        <circle cx="10.5" cy="6.5" r=".5" fill="currentColor" />
+                    </svg>
+                    <p>Genres</p>
+                </div>
+                <p class="text-4xl font-bold"><%=genres.length %></p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow-xl flex items-center justify-between">
+                <div class="flex flex-col gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="lucide lucide-newspaper preview-icon text-[#B91C1C]">
+                        <path d="M15 18h-5" />
+                        <path d="M18 14h-8" />
+                        <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2" />
+                        <rect width="8" height="4" x="10" y="6" rx="1" />
+                    </svg>
+                    <p>Actualités</p>
+                </div>
+                <p class="text-4xl font-bold"><%= genres.length %></p>
+            </div>
+        </div>
+    </section>
+    <section class="space-y-4">
+        <h2 class="text-2xl font-semibold">Actions rapides</h2>
+        <div class="flex flex-wrap gap-3">
+            <button type="button" class="flex items-center gap-2 bg-[#B91C1C] hover:bg-[#991B1B] text-white font-semibold px-4 py-3 rounded-lg cursor-pointer transition-colors duration-150" data-modal-open="createAnimeModal">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus preview-icon">
+                    <path d="M5 12h14" />
+                    <path d="M12 5v14" />
+                </svg>
+                Ajouter un animé 
+            </button>
+            <button type="button" class="flex items-center gap-2 bg-[#B91C1C] hover:bg-[#991B1B] text-white font-semibold px-4 py-3 rounded-lg cursor-pointer transition-colors duration-150" data-modal-open="createGenreModal">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus preview-icon">
+                    <path d="M5 12h14" />
+                    <path d="M12 5v14" />
+                </svg>
+                 Ajouter un genre
+            </button>
+            <button type="button" class="flex items-center gap-2 bg-[#B91C1C] hover:bg-[#991B1B] text-white font-semibold px-4 py-3 rounded-lg cursor-pointer transition-colors duration-150">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus preview-icon">
+                    <path d="M5 12h14" />
+                    <path d="M12 5v14" />
+                </svg>
+                 Ajouter une actualité 
+            </button>
+        </div>
+    </section>
+    <section class="flex flex-col xl:flex-row gap-6 w-full">
+        <div class="flex-1 min-w-0 space-y-4">
+            <h2 class="text-2xl font-semibold">Derniers utilisateurs</h2>
+            <div class="bg-white p-4 rounded-lg shadow-xl overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                    <thead>
+                        <tr class="border-b border-gray-200">
+                            <th scope="col" class="p-3 font-semibold">Pseudo / E-mail</th>
+                            <th scope="col" class="p-3 font-semibold">Rôle</th>
+                            <th scope="col" class="p-3 font-semibold">Inscription</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (users.length > 0) { %>
+                            <% users.slice(0, 10).forEach(user => { %>
+                                <tr class="border-b border-gray-100 last:border-b-0 hover:bg-[#FFF9F2] transition-colors duration-150">
+                                    <td class="p-3">
+                                        <p class="font-semibold"><%= user.pseudo %></p>
+                                        <p class="text-[#6B625B] text-xs"><%= user.email %></p>
+                                    </td>
+                                    <td class="p-3">
+                                        <% if (user.role === 'admin') { %>
+                                            <span class="bg-red-100 text-[#B91C1C] px-3 py-1 rounded-full text-xs font-semibold">Admin</span>
+                                        <% } else if (user.role === 'editor') { %>
+                                            <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-semibold">Rédacteur</span>
+                                        <% } else { %>
+                                            <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-xs font-semibold">Utilisateur</span>
+                                        <% } %>
+                                    </td>
+                                    <td class="p-3 whitespace-nowrap"><%= new Date(user.created_at).toLocaleDateString('fr-FR') %></td>
+                                </tr>
+                            <% }); %>
+                        <% } else { %>
+                            <tr>
+                                <td colspan="3" class="p-6 text-center text-[#6B625B]">Aucun utilisateur inscrit.</td>
+                            </tr>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="flex-1 min-w-0 space-y-4">
+            <h2 class="text-2xl font-semibold">Dernières actualités</h2>
+            <div class="bg-white p-4 rounded-lg shadow-xl overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                    <thead>
+                        <tr class="border-b border-gray-200">
+                            <th scope="col" class="p-3 font-semibold">Titre / Description</th>
+                            <th scope="col" class="p-3 font-semibold">Publication</th>
+                            <th scope="col" class="p-3 font-semibold">Auteur (ID)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (typeof articles !== 'undefined' && articles.length > 0) { %>
+                            <% articles.slice(0, 10).forEach(article => { %>
+                                <tr class="border-b border-gray-100 last:border-b-0 hover:bg-[#FFF9F2] transition-colors duration-150">
+                                    <td class="p-3">
+                                        <p class="font-semibold"><%= article.title %></p>
+                                        <p class="text-[#6B625B] text-xs line-clamp-2"><%= article.content %></p>
+                                    </td>
+                                    <td class="p-3 whitespace-nowrap"><%= new Date(article.created_at).toLocaleDateString('fr-FR') %></td>
+                                    <td class="p-3"><%= article.user_id ?? '—' %></td>
+                                </tr>
+                            <% }); %>
+                        <% } else { %>
+                            <tr>
+                                <td colspan="3" class="p-6 text-center text-[#6B625B]">Aucune actualité publiée.</td>
+                            </tr>
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</div>
+<%- include('../../partials/admin/modals/animeForm', { anime: null, genres: genres }) %>
+<%- include('../../partials/admin/modals/genreForm', { genre: null }) %>

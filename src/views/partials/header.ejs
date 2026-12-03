@@ -1,17 +1,17 @@
-<header class="bg-[#FFEFD6] w-full flex flex-col space-y-4 lg:space-y-0 lg:flex-row p-2 items-center justify-around border-2 border-b-[#F40002]">
+<header class="bg-[#FFEFD6] w-full flex flex-col space-y-4 lg:space-y-0 lg:flex-row p-2 items-center justify-around border-b-2 border-b-[#F40002]">
     <div class="logo">
         <img src="/images/logo.png" alt="Logo de Kizora" class="w-[200px]"/>
     </div>
     <nav class="space-x-5 font-semibold text-lg">
-        <a href="/" class="hover:text-[#B91C1C]">Accueil</a>
-        <a href="/animes" class="hover:text-[#B91C1C]">Animés</a>
-        <a href="/articles" class="hover:text-[#B91C1C]">Actualités</a>
-        <a href="/contact" class="hover:text-[#B91C1C]">Contact</a>
+        <a href="/" class="hover:text-[#B91C1C] transition-colors duration-150">Accueil</a>
+        <a href="/animes" class="hover:text-[#B91C1C] transition-colors duration-150">Animés</a>
+        <a href="/articles" class="hover:text-[#B91C1C] transition-colors duration-150">Actualités</a>
+        <a href="/contact" class="hover:text-[#B91C1C] transition-colors duration-150">Contact</a>
     </nav>
     <div class="flex space-x-5 text-lg font-semibold items-center mb-5 lg:mb-0">
         <% if (user) { %>
             <details class="relative group">
-                <summary class="flex items-center bg-[#B91C1C] hover:bg-red-800 py-2 px-6 rounded-full text-white space-x-2 cursor-pointer">
+                <summary class="flex items-center bg-[#B91C1C] hover:bg-red-800 py-2 px-6 rounded-full text-white space-x-2 cursor-pointer transition-colors duration-150">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                         class="block lucide lucide-circle-user-round preview-icon">
@@ -33,7 +33,7 @@
                                 <circle cx="12" cy="8" r="5" />
                                 <path d="M20 21a8 8 0 0 0-16 0" />
                             </svg>
-                            <p class="hover:text-[#B91C1C]">Mon profil</p>
+                            <p class="hover:text-[#B91C1C] transition-colors duration-150">Mon profil</p>
                         </a>
                     </div>
                     <div>
@@ -42,7 +42,7 @@
                                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart preview-icon text-[#B91C1C]">
                                 <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />
                             </svg>
-                            <p class="hover:text-[#B91C1C]">Mes favoris</p>
+                            <p class="hover:text-[#B91C1C] transition-colors duration-150">Mes favoris</p>
                         </a>
                     </div>
                     <% if (user.role === "editor") { %>
@@ -55,7 +55,7 @@
                                     <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2" />
                                     <rect width="8" height="4" x="10" y="6" rx="1" />
                                 </svg>
-                                <p class="hover:text-[#B91C1C]">Gestion des actualités</p>
+                                <p class="hover:text-[#B91C1C] transition-colors duration-150">Gestion des actualités</p>
                             </a>
                         </div>
                     <% } else if (user.role === "admin") { %>
@@ -68,14 +68,14 @@
                                     <rect width="7" height="9" x="14" y="12" rx="1" />
                                     <rect width="7" height="5" x="3" y="16" rx="1" />
                                 </svg>
-                                <p class="hover:text-[#B91C1C]">Administration</p>
+                                <p class="hover:text-[#B91C1C] transition-colors duration-150">Administration</p>
                             </a>
                         </div>
                     <% } %>
                     <hr>
                     <form action="/auth/logout" method="POST">
                         <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-                        <button type="submit" class="text-[#B91C1C] hover:text-[#F40002] cursor-pointer flex gap-2 items-center">
+                        <button type="submit" class="text-[#B91C1C] hover:text-[#F40002] cursor-pointer flex gap-2 items-center transition-colors duration-150">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-out preview-icon text-[#B91C1C]">
                                 <path d="m16 17 5-5-5-5" />
@@ -88,8 +88,8 @@
                 </div>
             </details>
         <% } else { %>
-            <a href="/auth/login" class="hover:text-[#B91C1C]">Connexion</a>
-            <a href="/auth/register" class="bg-[#B91C1C] hover:bg-red-800 py-2 px-6 rounded-full text-white">Inscription</a>
+            <a href="/auth/login" class="hover:text-[#B91C1C] transition-colors duration-150">Connexion</a>
+            <a href="/auth/register" class="bg-[#B91C1C] hover:bg-red-800 py-2 px-6 rounded-full text-white transition-colors duration-150">Inscription</a>
         <% } %>
     </div>
 </header>

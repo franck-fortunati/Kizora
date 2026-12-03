@@ -1,7 +1,9 @@
 import express from 'express';
 import session from './src/config/session.js';
 import helmet from 'helmet';
+import methodOverride from 'method-override';
 import authRoute from './src/routes/authRoute.js';
+import dashboardRoute from './src/routes/dashboardRoute.js'
 import { notFound, errorHandler } from './src/middlewares/errorMiddleware.js';
 import { generateToken, csrfSynchronisedProtection } from './src/middlewares/csrfMiddleware.js';
 
@@ -11,6 +13,7 @@ app.use(helmet({
     strictTransportSecurity: process.env.NODE_ENV === 'production',
     contentSecurityPolicy: {
         directives: {
+            'img-src': ["'self'", "data:", "https://www.nautiljon.com"],
             'upgrade-insecure-requests':
                 process.env.NODE_ENV === 'production' ? [] : null
         }
@@ -20,6 +23,18 @@ app.use(helmet({
 app.use(express.json());
 app.use(express.static('public'));
 app.use(express.urlencoded({extended: false}));
+
+app.use(methodOverride((req) => {
+    const method = req.body?._method;
+
+    if (method === 'PUT' || method === 'DELETE') {
+        delete req.body._method;
+        return method;
+    };
+}, {
+    methods: ['POST']
+}));
+
 app.use(session);
 
 app.use(csrfSynchronisedProtection);
@@ -27,6 +42,7 @@ app.use(csrfSynchronisedProtection);
 app.use((req, res, next) => {
     res.locals.csrfToken = generateToken(req);
     res.locals.user = req.session?.user || null;
+    res.locals.currentPath = req.path;
     next();
 });
 
@@ -38,7 +54,7 @@ app.get('/', (req, res, next) => {
         res.render('layout', {
             title: 'Accueil',
             description: 'Découvrez les animés et les actualités de la culture japonaise.',
-            page: 'pages/accueil',
+            page: 'pages/index',
             error: null
         });
     } catch (err) {
@@ -47,6 +63,7 @@ app.get('/', (req, res, next) => {
 });
 
 app.use('/auth', authRoute);
+app.use('/dashboard', dashboardRoute)
 app.use(notFound);
 app.use(errorHandler);
 

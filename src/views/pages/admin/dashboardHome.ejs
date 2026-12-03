@@ -58,7 +58,7 @@
                     </svg>
                     <p>Actualités</p>
                 </div>
-                <p class="text-4xl font-bold"><%= genres.length %></p>
+                <p class="text-4xl font-bold"><%= articles.length %></p>
             </div>
         </div>
     </section>
@@ -81,7 +81,7 @@
                 </svg>
                  Ajouter un genre
             </button>
-            <button type="button" class="flex items-center gap-2 bg-[#B91C1C] hover:bg-[#991B1B] text-white font-semibold px-4 py-3 rounded-lg cursor-pointer transition-colors duration-150">
+            <button type="button" class="flex items-center gap-2 bg-[#B91C1C] hover:bg-[#991B1B] text-white font-semibold px-4 py-3 rounded-lg cursor-pointer transition-colors duration-150" data-modal-open="createArticleModal">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus preview-icon">
                     <path d="M5 12h14" />
@@ -152,7 +152,7 @@
                                         <p class="text-[#6B625B] text-xs line-clamp-2"><%= article.content %></p>
                                     </td>
                                     <td class="p-3 whitespace-nowrap"><%= new Date(article.created_at).toLocaleDateString('fr-FR') %></td>
-                                    <td class="p-3"><%= article.user_id ?? '—' %></td>
+                                    <td class="p-3"><%= article.pseudo || 'Auteur anonyme' %></td>
                                 </tr>
                             <% }); %>
                         <% } else { %>
@@ -168,3 +168,4 @@
 </div>
 <%- include('../../partials/admin/modals/animeForm', { anime: null, genres: genres }) %>
 <%- include('../../partials/admin/modals/genreForm', { genre: null }) %>
+<%- include('../../partials/admin/modals/articleForm', { article: null }) %>

@@ -1,0 +1,50 @@
+<% const isEdit = article !== null; %>
+<% const modalId = isEdit ? 'editArticleModal-' + article.id : 'createArticleModal'; %>
+<dialog id="<%= modalId %>" aria-labelledby="<%= modalId %>-title" class="m-auto w-11/12 max-w-[900px] max-h-[90vh] overflow-y-auto bg-white text-[#26211E] p-6 rounded-xl shadow-xl backdrop:bg-black/50">
+    <div class="flex items-center justify-between gap-3 mb-6">
+        <h2 id="<%= modalId %>-title" class="text-2xl font-bold"><%= isEdit ? 'Modifier une actualité' : 'Ajouter une actualité' %></h2>
+        <button type="button" data-modal-close="<%= modalId %>" aria-label="Fermer" class="text-[#6B625B] hover:text-[#B91C1C] cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x">
+                <path d="m18 6-12 12" />
+                <path d="m6 6 12 12" />
+            </svg>
+        </button>
+    </div>
+    <form action="<%= isEdit ? '/dashboard/actuality/' + article.id : '/dashboard/actuality' %>" method="POST" class="space-y-6">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <% if (isEdit) { %>
+            <input type="hidden" name="_method" value="PUT">
+        <% } %>
+        <label class="flex flex-col gap-2 font-semibold">
+            Titre *
+            <input type="text" name="title" value="<%= isEdit ? article.title : '' %>" placeholder="Titre de votre actualité" maxlength="255" required class="bg-[#FFF9F2] border border-[#E8DCCE] rounded-lg px-4 py-3 font-normal focus:outline-[#B91C1C]">
+        </label>
+        <label class="flex flex-col gap-2 font-semibold">
+            URL de la cover
+            <input type="text" name="cover" value="<%= isEdit ? article.cover || '' : '' %>" maxlength="500" placeholder="https://..." class="bg-[#FFF9F2] border border-[#E8DCCE] rounded-lg px-4 py-3 font-normal focus:outline-[#B91C1C]">
+        </label>
+        <label class="flex flex-col gap-2 font-semibold">
+            Contenu *
+            <textarea name="content" rows="12" placeholder="Rédigez le contenu de votre actualité..." required class="bg-[#FFF9F2] border border-[#E8DCCE] rounded-lg px-4 py-3 font-normal leading-relaxed focus:outline-[#B91C1C]"><%= isEdit ? article.content : '' %></textarea>
+        </label>
+        <% if (isEdit) { %>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-[#FFF9F2] border border-[#E8DCCE] rounded-lg p-4">
+                <div class="space-y-1">
+                    <p class="font-semibold">Auteur</p>
+                    <p class="text-[#6B625B]"><%= article.pseudo || 'Auteur anonyme' %></p>
+                </div>
+                <div class="space-y-1">
+                    <p class="font-semibold">Date de publication</p>
+                    <p class="text-[#6B625B]"><%= new Date(article.created_at).toLocaleDateString('fr-FR') %></p>
+                </div>
+            </div>
+        <% } else { %>
+            <p class="text-sm text-[#6B625B]">L'auteur et la date de publication seront automatiquement renseignés lors de la création de l'actualité.</p>
+        <% } %>
+        <div class="flex flex-wrap justify-end gap-3 pt-4 border-t border-[#E8DCCE]">
+            <button type="button" data-modal-close="<%= modalId %>" class="border border-[#E8DCCE] hover:bg-[#FFEFD6] font-semibold px-4 py-2 rounded-lg cursor-pointer transition-colors duration-150">Annuler</button>
+            <button type="submit" class="bg-[#B91C1C] hover:bg-[#991B1B] text-white font-semibold px-4 py-2 rounded-lg cursor-pointer transition-colors duration-150"><%= isEdit ? 'Enregistrer' : 'Publier' %></button>
+        </div>
+    </form>
+</dialog>

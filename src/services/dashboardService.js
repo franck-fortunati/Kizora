@@ -5,6 +5,7 @@ import {
     findAllAnimes,
     findAllAnimeGenres,
     findAllGenres,
+    findAllArticles,
     findUserById,
     findGenreByName,
     findAnimeByName,
@@ -13,12 +14,15 @@ import {
     findDuplicateAnime,
     addGenre,
     addAnime,
+    addArticle,
     editUser,
     editGenre,
     editAnime,
+    editArticle,
     removeUser,
     removeGenre,
     removeAnime,
+    removeArticle,
     invalidateUserSessions
 } from '../models/dashboardModel.js';
 
@@ -48,6 +52,11 @@ export const getAnimes = async () => {
 export const getGenres = async () => {
     const findGenres = await findAllGenres();
     return findGenres;
+};
+
+export const getArticles = async () => {
+    const findArticles = await findAllArticles();
+    return findArticles;
 };
 
 export const saveGenre = async (data) => {
@@ -158,6 +167,41 @@ export const saveAnime = async (data) => {
 
     const add = await addAnime(animeData, genreArray);
     return add;
+};
+
+export const saveArticle = async (data, userId) => {
+    if (!data || Object.keys(data).length === 0) {
+        throw new AppError('Au moins un champ est obligatoire.', 400);
+    };
+
+    if (!Number.isSafeInteger(userId) || userId <= 0) {
+        throw new AppError('Identifiant utilisateur invalide.', 400);
+    };
+
+    const cleanData = {...data};
+
+    for (const key in cleanData) {
+        if (typeof cleanData[key] === 'string') {
+            cleanData[key] = cleanData[key].trim();
+        };
+    };
+
+    if (typeof cleanData.title !== 'string' || cleanData.title === '') {
+        throw new AppError('Le titre est obligatoire.', 400);
+    };
+
+    if (typeof cleanData.content !== 'string' || cleanData.content === '') {
+        throw new AppError('Le contenu est obligatoire.', 400);
+    };
+
+    const articleData = {
+        title: cleanData.title,
+        content: cleanData.content,
+        cover: cleanData.cover || null,
+        user_id: userId
+    };
+    
+    const add = await addArticle(articleData)
 };
 
 export const changeUser = async (userId, role) => {
@@ -326,6 +370,52 @@ export const changeAnime = async (data, animeId) => {
     return change;
 };
 
+export const changeArticle = async (data, articleId) => {
+    const articleIdNumber = Number(articleId);
+
+    if (!Number.isSafeInteger(articleIdNumber) || articleIdNumber <= 0) {
+        throw new AppError('Identifiant invalide.', 400);
+    };
+
+    if (!data || Object.keys(data).length === 0) {
+        throw new AppError('Au moins un champ est obligatoire.', 400);
+    };
+
+    const cleanData = {...data};
+
+    for (const key in cleanData) {
+        if (typeof cleanData[key] === 'string') {
+            cleanData[key] = cleanData[key].trim();
+        };
+    };
+
+    if (typeof cleanData.title !== 'string' || cleanData.title === '') {
+        throw new AppError('Le titre est obligatoire.', 400);
+    };
+
+    if (typeof cleanData.content !== 'string' || cleanData.content === '') {
+        throw new AppError('Le contenu est obligatoire.', 400);
+    };
+
+    const findArticle = await findArticleById(articleIdNumber);
+
+    if (!findArticle) {
+        throw new AppError('Article introuvable.', 404);
+    };
+
+    if (findArticle.title === cleanData.title && findArticle.content === cleanData.content && findArticle.cover === (cleanData.cover || null)) {
+        return null;
+    };
+    
+    const articleData = {
+        title: cleanData.title,
+        content: cleanData.content,
+        cover: cleanData.cover || null
+    };
+
+    return await editArticle(articleData, articleIdNumber);
+};
+
 export const eraseUser = async (userId) => {
     const userIdNumber = Number(userId)
 
@@ -380,4 +470,20 @@ export const eraseAnime = async (animeId) => {
 
     const del = await removeAnime(animeIdNumber);
     return del;
+};
+
+export const eraseArticle = async (articleId) => {
+    const articleIdNumber = Number(articleId);
+
+    if (!Number.isSafeInteger(articleIdNumber) || articleIdNumber <= 0) {
+        throw new AppError('Identifiant invalide.', 400);
+    };
+
+    const findArticle = await findArticleById(articleIdNumber);
+
+    if (!findArticle) {
+        throw new AppError('Article introuvable.', 404);
+    };
+
+    return await removeArticle(articleIdNumber);
 };

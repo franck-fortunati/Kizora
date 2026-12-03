@@ -2,14 +2,18 @@ import {
     getUsers,
     getAnimes,
     getGenres,
+    getArticles,
     saveGenre,
     saveAnime,
+    saveArticle,
     changeUser,
     changeGenre,
     changeAnime,
+    changeArticle,
     eraseUser,
     eraseGenre,
-    eraseAnime
+    eraseAnime,
+    eraseArticle
 } from '../services/dashboardService.js';
 
 export const dashboardHome = async (req, res, next) => {
@@ -17,6 +21,7 @@ export const dashboardHome = async (req, res, next) => {
         const users = await getUsers();
         const animes = await getAnimes();
         const genres = await getGenres();
+        const articles = await getArticles();
 
         res.render('dashboard', {
             title: 'Tableau de bord',
@@ -25,6 +30,7 @@ export const dashboardHome = async (req, res, next) => {
             users: users,
             animes: animes,
             genres: genres,
+            articles: articles,
             error: null
         });
     } catch (err) {
@@ -82,12 +88,15 @@ export const dashboardGenres = async (req, res, next) => {
     };
 };
 
-export const dashboardActuality = (req, res, next) => {
+export const dashboardActuality = async (req, res, next) => {
     try {
+        const articles = await getArticles();
+
         res.render('dashboard', {
             title: 'Administration Actualités',
             description: 'La page administration des actualités pour le site web Kizora',
             page: 'pages/admin/dashboardActuality',
+            articles: articles,
             error: null
         });
     } catch (err) {
@@ -109,9 +118,21 @@ export const createGenre = async (req, res, next) => {
 export const createAnime = async (req, res, next) => {
     try {
         const data = req.body;
-        await saveAnime(data);
+        const userId = req.session.user.id;
+        await saveAnime(data, userId);
 
         return res.redirect(303, '/dashboard/animes');
+    } catch (err) {
+        return next(err);
+    };
+};
+
+export const createArticle = async (req, res, next) => {
+    try {
+        const userId = req.session.user.id;
+        await saveArticle(req.body, userId);
+        
+        return res.redirect(303, '/dashboard/actuality');
     } catch (err) {
         return next(err);
     };
@@ -153,6 +174,18 @@ export const modifyAnime = async (req, res, next) => {
     };
 };
 
+export const modifyArticle = async (req, res, next) => {
+    try {
+        const data = req.body;
+        const articleId = req.params.id;
+        await changeArticle(data, articleId);
+
+        return res.redirect(303, '/dashboard/actuality');
+    } catch (err) {
+        return next(err);
+    };
+};
+
 export const deleteUser = async (req, res, next) => {
     try {
         const userId = req.params.id;
@@ -181,6 +214,17 @@ export const deleteAnime = async (req, res, next) => {
         await eraseAnime(animeId);
 
         return res.redirect(303, '/dashboard/animes');
+    } catch (err) {
+        return next(err);
+    };
+};
+
+export const deleteArticle = async (req, res, next) => {
+    try {
+        const articleId = req.params.id;
+        await eraseArticle(articleId);
+
+        return res.redirect(303, '/dashboard/actuality')
     } catch (err) {
         return next(err);
     };

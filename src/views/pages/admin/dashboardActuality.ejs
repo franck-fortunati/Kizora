@@ -1,0 +1,86 @@
+<div class="p-6 w-full space-y-6">
+    <div class="space-y-2">
+        <h1 class="font-bold text-4xl">Actualités</h1>
+        <p class="text-[#6B625B]">Gérez les actualités publiées sur Kizora.</p>
+    </div>
+    <section class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="space-y-1">
+                <h2 class="text-2xl font-semibold">Liste des actualités</h2>
+                <p class="text-[#6B625B]"><%= articles.length %> actualité(s)</p>
+            </div>
+            <button type="button" data-modal-open="createArticleModal" class="flex items-center gap-2 bg-[#B91C1C] hover:bg-[#991B1B] text-white font-semibold px-4 py-3 rounded-lg cursor-pointer transition-colors duration-150">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus">
+                    <path d="M5 12h14" />
+                    <path d="M12 5v14" />
+                </svg>
+                Ajouter une actualité
+            </button>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow-xl border border-[#E8DCCE] overflow-x-auto">
+            <table class="w-full min-w-[800px] text-left text-sm">
+                <thead>
+                    <tr class="border-b border-[#E8DCCE]">
+                        <th scope="col" class="p-3 font-semibold">ID</th>
+                        <th scope="col" class="p-3 font-semibold">Titre</th>
+                        <th scope="col" class="p-3 font-semibold">Contenu</th>
+                        <th scope="col" class="p-3 font-semibold">Auteur</th>
+                        <th scope="col" class="p-3 font-semibold">Publication</th>
+                        <th scope="col" class="p-3 font-semibold text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (articles.length > 0) { %>
+                        <% articles.forEach(article => { %>
+                            <tr class="border-b border-[#E8DCCE] last:border-b-0 hover:bg-[#FFF9F2] transition-colors duration-150">
+                                <td class="p-3"><%= article.id %></td>
+                                <td class="p-3 min-w-[150px]">
+                                    <p class="font-semibold"><%= article.title %></p>
+                                </td>
+                                <td class="p-3 min-w-[200px] max-w-[400px]">
+                                    <p class="text-[#6B625B] line-clamp-3"><%= article.content %></p>
+                                </td>
+                                <td class="p-3 whitespace-nowrap"><%= article.pseudo || 'Auteur anonyme' %></td>
+                                <td class="p-3 whitespace-nowrap"><%= new Date(article.created_at).toLocaleDateString('fr-FR') %></td>
+                                <td class="p-3">
+                                    <div class="flex items-center justify-center gap-3">
+                                        <button type="button" data-modal-open="editArticleModal-<%= article.id %>" title="Modifier l'actualité" aria-label="Modifier <%= article.title %>" class="p-2 rounded-lg hover:bg-[#FFEFD6] hover:text-[#B91C1C] cursor-pointer transition-colors duration-150">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pencil">
+                                                <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.175a2 2 0 0 0-.5.878l-1.321 4.352a.5.5 0 0 0 .623.623l4.352-1.321a2 2 0 0 0 .878-.5z" />
+                                                <path d="m15 5 4 4" />
+                                            </svg>
+                                        </button>
+                                        <form action="/dashboard/actuality/<%= article.id %>" method="POST" data-confirm="Êtes-vous sûr de vouloir supprimer l'actualité <%= article.title %> ?">
+                                            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                            <input type="hidden" name="_method" value="DELETE">
+                                            <button type="button" data-delete-open title="Supprimer l'actualité" aria-label="Supprimer <%= article.title %>" class="text-[#B91C1C] p-2 rounded-lg hover:bg-red-100 cursor-pointer transition-colors duration-150">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash-2">
+                                                    <path d="M3 6h18" />
+                                                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                                                    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                                                    <line x1="10" x2="10" y1="11" y2="17" />
+                                                    <line x1="14" x2="14" y1="11" y2="17" />
+                                                </svg>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        <% }); %>
+                    <% } else { %>
+                        <tr>
+                            <td colspan="6" class="p-6 text-center text-[#6B625B]">Aucune actualité publiée pour le moment.</td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+<%- include('../../partials/admin/modals/articleForm', { article: null }) %>
+<% articles.forEach(article => { %>
+    <%- include('../../partials/admin/modals/articleForm', { article: article }) %>
+<% }); %>

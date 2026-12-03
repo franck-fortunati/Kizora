@@ -20,9 +20,9 @@ export const findAllGenres = async () => {
     return result;
 };
 
-export const findUserById = async (userId) => {
-    const [result] = await db.query('SELECT id, role FROM users WHERE id = ?', [userId]);
-    return result[0];
+export const findAllArticles = async () => {
+    const [result] = await db.query(`SELECT articles.*, users.pseudo FROM articles LEFT JOIN users ON articles.user_id = users.id ORDER BY articles.created_at DESC, articles.id DESC`);
+    return result;
 };
 
 export const findGenreByName = async (cleanData) => {
@@ -35,6 +35,11 @@ export const findAnimeByName = async (title, japanese_title) => {
     return result[0];
 };
 
+export const findUserById = async (userId) => {
+    const [result] = await db.query('SELECT id, role FROM users WHERE id = ?', [userId]);
+    return result[0];
+};
+
 export const findGenreById = async (genreId) => {
     const [result] = await db.query('SELECT id, name FROM genres WHERE id = ?', [genreId]);
     return result[0];
@@ -42,6 +47,11 @@ export const findGenreById = async (genreId) => {
 
 export const findAnimeById = async (animeId) => {
     const [result] = await db.query('SELECT * FROM animes WHERE id = ?', [animeId]);
+    return result[0];
+};
+
+export const findArticleById = async (articleId) => {
+    const [result] = await db.query('SELECT * FROM articles WHERE id = ?', [articleId]);
     return result[0];
 };
 
@@ -78,6 +88,11 @@ export const addAnime = async (animeData, genreArray) => {
     };
 };
 
+export const addArticle = async (articleData) => {
+    const [result] = await db.query('INSERT INTO articles SET ?', [articleData]);
+    return result;
+};
+
 export const editUser = async (userId, role) => {
     const [result] = await db.query('UPDATE users SET role = ? WHERE id = ? AND role <> "admin"', [role, userId])
     return result;
@@ -112,6 +127,11 @@ export const editAnime = async (updatedData, animeId, genreArray) => {
     };
 };
 
+export const editArticle = async (articleData, articleId) => {
+    const [result] = await db.query('UPDATE articles SET ? WHERE id = ?', [articleData, articleId]);
+    return result;
+};
+
 export const invalidateUserSessions = async (userId) => {
     const [result] = await db.query('DELETE FROM sessions WHERE JSON_EXTRACT(data, "$.user.id") = ?', [userId]);
     return result;
@@ -129,5 +149,10 @@ export const removeGenre = async (genreId) => {
 
 export const removeAnime = async (animeId) => {
     const [result] = await db.query('DELETE FROM animes WHERE id = ?', [animeId]);
+    return result;
+};
+
+export const removeArticle = async (articleId) => {
+    const [result] = await db.query('DELETE FROM articles WHERE id = ?', [articleId]);
     return result;
 };

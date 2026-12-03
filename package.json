@@ -7,7 +7,7 @@
     "doc": "docs"
   },
   "scripts": {
-    "dev" : "nodemon app.js",
+    "dev": "nodemon app.js",
     "css:watch": "tailwindcss -i ./src/styles/input.css -o ./public/css/style.css --watch",
     "css:build": "tailwindcss -i ./src/styles/input.css -o ./public/css/style.css --minify",
     "test": "echo \"Error: no test specified\" && exit 1"
@@ -33,6 +33,7 @@
     "express-session": "^1.19.0",
     "express-validator": "^7.3.2",
     "helmet": "^8.3.0",
+    "method-override": "^3.0.0",
     "mysql2": "^3.24.6"
   },
   "devDependencies": {

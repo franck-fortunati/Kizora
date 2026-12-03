@@ -1,0 +1,32 @@
+<dialog id="deleteConfirmModal" aria-labelledby="deleteConfirmTitle" aria-describedby="deleteMessage" class="m-auto w-11/12 max-w-[500px] bg-white text-[#26211E] p-6 rounded-xl shadow-xl backdrop:bg-black/50">
+    <div class="space-y-6">
+        <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="bg-red-100 p-3 rounded-full text-[#B91C1C]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-triangle-alert">
+                        <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+                        <path d="M12 9v4" />
+                        <path d="M12 17h.01" />
+                    </svg>
+                </div>
+                <h2 id="deleteConfirmTitle" class="text-xl font-bold">Confirmer la suppression</h2>
+            </div>
+            <button type="button" data-modal-close="deleteConfirmModal" aria-label="Fermer" class="text-[#6B625B] hover:text-[#B91C1C] cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x">
+                    <path d="m18 6-12 12" />
+                    <path d="m6 6 12 12" />
+                </svg>
+            </button>
+        </div>
+        <div class="space-y-2">
+            <p id="deleteMessage"></p>
+            <p class="text-sm text-[#6B625B]">Cette action est irréversible.</p>
+        </div>
+        <div class="flex flex-wrap justify-end gap-3 pt-4 border-t border-[#E8DCCE]">
+            <button type="button" data-modal-close="deleteConfirmModal" autofocus class="border border-[#E8DCCE] hover:bg-[#FFEFD6] font-semibold px-4 py-2 rounded-lg cursor-pointer transition-colors duration-150">Annuler</button>
+            <button type="button" id="confirmDeleteButton" class="bg-[#B91C1C] hover:bg-[#991B1B] text-white font-semibold px-4 py-2 rounded-lg cursor-pointer transition-colors duration-150">Supprimer</button>
+        </div>
+    </div>
+</dialog>

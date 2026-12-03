@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <%- include('partials/head') %>
+    <body class="min-h-screen flex bg-[#FFF9F2] text-[#26211E] antialiased bg-[url('/images/background-2.png')] bg-cover bg-center bg-no-repeat bg-fixed">
+        <%- include('partials/admin/sidebar') %>
+        <main class="flex-1 min-w-0">
+            <%- include(page) %>
+        </main>
+        <%- include('partials/admin/modals/deleteConfirm') %>
+        <script src="/js/dashboardModals.js" defer></script>
+    </body>
+</html>

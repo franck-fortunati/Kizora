@@ -1,0 +1,79 @@
+<section class="relative w-full overflow-hidden">
+    <img src="/images/hero-animes.png" alt="" class="absolute inset-0 w-full h-full object-cover object-right">
+    <div class="absolute inset-0 bg-[#26211E]/75 lg:bg-transparent lg:bg-linear-to-r from-[#26211E]/95 via-[#26211E]/60 to-transparent"></div>
+    <div class="relative max-w-[1400px] mx-auto px-6 py-12 lg:py-16 min-h-[450px] flex items-center text-white">
+        <div class="w-full lg:w-1/2 space-y-6">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-1 bg-[#F40002]"></div>
+                <p class="uppercase tracking-widest font-semibold text-sm">L'univers Kizora</p>
+            </div>
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-serif font-bold tracking-tight">Plongez dans l'univers des animés japonais.</h1>
+            <div class="text-base lg:text-lg leading-relaxed">
+                <p>Bienvenue sur <strong>Kizora</strong>, votre espace dédié à l'animation japonaise.</p>
+                <p>Découvrez vos animés préférés, explorez leurs personnages, leurs épisodes et toutes les informations qui les entourent.</p>
+            </div>
+            <div class="flex flex-wrap gap-4 items-center">
+                <a href="/animes" class="bg-[#B91C1C] hover:bg-[#F40002] border-2 border-[#F40002] text-white rounded-full py-3 px-8 font-bold transition-colors duration-150">Explorer le catalogue</a>
+                <% if (!user) { %>
+                    <a href="/auth/register" class="border-2 border-[#FFEFD6] hover:bg-[#FFEFD6] hover:text-[#B91C1C] text-[#FFEFD6] rounded-full py-3 px-8 font-bold transition-colors duration-150">S'inscrire</a>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="max-w-[1400px] mx-auto px-6 py-10 space-y-6">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+        <div class="border-l-4 border-[#F40002] pl-4 space-y-2">
+            <p class="text-[#B91C1C] uppercase tracking-widest text-sm font-bold">Actualités</p>
+            <h2 class="text-3xl md:text-4xl font-serif font-bold">Dernières actualités</h2>
+        </div>
+        <a href="/actuality" class="flex items-center gap-2 text-[#B91C1C] hover:text-[#F40002] font-semibold border-b-2 border-[#B91C1C] pb-1 transition-colors duration-150">
+            Toutes les actualités
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+            </svg>
+        </a>
+    </div>
+    <% if (typeof articles !== 'undefined' && articles.length > 0) { %>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <% articles.slice(0, 3).forEach(article => { %>
+                <article class="bg-white rounded-xl shadow-lg border border-[#E8DCCE] overflow-hidden flex flex-col">
+                    <div class="border-b-4 border-[#F40002]">
+                        <img src="<%= article.image || '/images/hero-animes.png' %>" alt="" class="w-full h-52 object-cover" loading="lazy">
+                    </div>
+                    <div class="p-6 flex flex-col flex-1 gap-3">
+                        <div class="flex flex-wrap items-center gap-2 text-xs text-[#6B625B]">
+                            <p>Par <%= article.pseudo || 'Auteur anonyme' %></p>
+                            <span>•</span>
+                            <time><%= new Date(article.created_at).toLocaleDateString('fr-FR') %></time>
+                        </div>
+                        <h3 class="font-serif font-bold text-2xl"><%= article.title %></h3>
+                        <p class="text-[#6B625B] leading-relaxed line-clamp-3"><%= article.content %></p>
+                        <a href="/actuality/<%= article.id %>" class="flex items-center gap-2 text-[#B91C1C] hover:text-[#F40002] font-bold mt-auto pt-3 transition-colors duration-150">
+                            Lire l'article
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right">
+                                <path d="M5 12h14" />
+                                <path d="m12 5 7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+            <% }); %>
+        </div>
+    <% } else { %>
+        <div class="bg-white border border-[#E8DCCE] rounded-xl shadow-lg p-12 flex flex-col items-center justify-center gap-4 text-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-newspaper text-[#B91C1C]">
+                <path d="M15 18h-5" />
+                <path d="M18 14h-8" />
+                <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2" />
+                <rect width="8" height="4" x="10" y="6" rx="1" />
+            </svg>
+            <h3 class="font-bold text-xl">Aucune actualité pour le moment</h3>
+            <p class="text-[#6B625B]">Retrouvez prochainement toutes les dernières actualités de l'animation japonaise sur Kizora.</p>
+        </div>
+    <% } %>
+</section>

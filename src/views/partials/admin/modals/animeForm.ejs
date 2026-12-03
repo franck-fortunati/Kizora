@@ -1,0 +1,85 @@
+<% const isEdit = anime !== null; %>
+<% const modalId = isEdit ? 'editAnimeModal-' + anime.id : 'createAnimeModal'; %>
+<dialog id="<%= modalId %>" aria-labelledby="<%= modalId %>-title" class="m-auto w-11/12 max-w-[800px] max-h-[90vh] overflow-y-auto bg-white text-[#26211E] p-6 rounded-xl shadow-xl backdrop:bg-black/50">
+    <div class="flex items-center justify-between gap-3 mb-6">
+        <h2 id="<%= modalId %>-title" class="text-2xl font-bold"><%= isEdit ? 'Modifier un animé' : 'Ajouter un animé' %></h2>
+        <button type="button" data-modal-close="<%= modalId %>" aria-label="Fermer" class="text-[#6B625B] hover:text-[#B91C1C] cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x">
+                <path d="m18 6-12 12" />
+                <path d="m6 6 12 12" />
+            </svg>
+        </button>
+    </div>
+    <form action="<%= isEdit ? '/dashboard/animes/' + anime.id : '/dashboard/animes' %>" method="POST" class="space-y-4">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <% if (isEdit) { %>
+            <input type="hidden" name="_method" value="PUT">
+        <% } %>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <label class="flex flex-col gap-2 font-semibold">
+                Titre *
+                <input type="text" name="title" value="<%= isEdit ? anime.title : '' %>" maxlength="255" required class="bg-[#FFF9F2] border border-[#E8DCCE] rounded-lg px-4 py-2 font-normal focus:outline-[#B91C1C]">
+            </label>
+            <label class="flex flex-col gap-2 font-semibold">
+                Titre japonais
+                <input type="text" name="japanese_title" value="<%= isEdit ? anime.japanese_title || '' : '' %>" maxlength="255" class="bg-[#FFF9F2] border border-[#E8DCCE] rounded-lg px-4 py-2 font-normal focus:outline-[#B91C1C]">
+            </label>
+        </div>
+        <label class="flex flex-col gap-2 font-semibold">
+            Synopsis
+            <textarea name="synopsis" rows="5" class="bg-[#FFF9F2] border border-[#E8DCCE] rounded-lg px-4 py-2 font-normal focus:outline-[#B91C1C]"><%= isEdit ? anime.synopsis || '' : '' %></textarea>
+        </label>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <label class="flex flex-col gap-2 font-semibold">
+                Date de début
+                <input type="date" name="start_date" value="<%= isEdit && anime.start_date ? new Date(anime.start_date).toLocaleDateString('sv-SE') : '' %>" class="bg-[#FFF9F2] border border-[#E8DCCE] rounded-lg px-4 py-2 font-normal focus:outline-[#B91C1C]">
+            </label>
+            <label class="flex flex-col gap-2 font-semibold">
+                Date de fin
+                <input type="date" name="end_date" value="<%= isEdit && anime.end_date ? new Date(anime.end_date).toLocaleDateString('sv-SE') : '' %>" class="bg-[#FFF9F2] border border-[#E8DCCE] rounded-lg px-4 py-2 font-normal focus:outline-[#B91C1C]">
+            </label>
+            <label class="flex flex-col gap-2 font-semibold">
+                Statut *
+                <select name="status" required class="bg-[#FFF9F2] border border-[#E8DCCE] rounded-lg px-4 py-2 font-normal focus:outline-[#B91C1C]">
+                    <option value="">Sélectionner un statut</option>
+                    <option value="finished" <%= isEdit && anime.status === 'finished' ? 'selected' : '' %>>Terminé</option>
+                    <option value="current" <%= isEdit && anime.status === 'current' ? 'selected' : '' %>>En cours</option>
+                    <option value="upcoming" <%= isEdit && anime.status === 'upcoming' ? 'selected' : '' %>>À venir</option>
+                    <option value="unreleased" <%= isEdit && anime.status === 'unreleased' ? 'selected' : '' %>>Non diffusé</option>
+                    <option value="tba" <%= isEdit && anime.status === 'tba' ? 'selected' : '' %>>À déterminer</option>
+                    <% if (isEdit && !['finished', 'current', 'upcoming', 'unreleased', 'tba'].includes(anime.status)) { %>
+                        <option value="<%= anime.status %>" selected><%= anime.status %></option>
+                    <% } %>
+                </select>
+            </label>
+            <label class="flex flex-col gap-2 font-semibold">
+                Nombre d'épisodes
+                <input type="number" name="episode_count" min="0" max="2147483647" step="1" value="<%= isEdit ? anime.episode_count ?? '' : '' %>" class="bg-[#FFF9F2] border border-[#E8DCCE] rounded-lg px-4 py-2 font-normal focus:outline-[#B91C1C]">
+            </label>
+        </div>
+        <label class="flex flex-col gap-2 font-semibold">
+            URL de la cover
+            <input type="text" name="cover" value="<%= isEdit ? anime.cover || '' : '' %>" maxlength="500" placeholder="https://..." class="bg-[#FFF9F2] border border-[#E8DCCE] rounded-lg px-4 py-2 font-normal focus:outline-[#B91C1C]">
+        </label>
+        <fieldset class="space-y-3">
+            <legend class="font-semibold">Genres</legend>
+            <% if (genres.length > 0) { %>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-3 bg-[#FFF9F2] border border-[#E8DCCE] rounded-lg p-4 max-h-[200px] overflow-y-auto">
+                    <% genres.forEach(genre => { %>
+                        <label class="flex items-center gap-2 cursor-pointer text-sm">
+                            <input type="checkbox" name="genreIds" value="<%= genre.id %>" <%= isEdit && anime.genreIds.includes(genre.id) ? 'checked' : '' %> class="accent-[#B91C1C]">
+                            <%= genre.name %>
+                        </label>
+                    <% }); %>
+                </div>
+            <% } else { %>
+                <p class="text-sm text-[#6B625B]">Aucun genre disponible pour le moment.</p>
+            <% } %>
+        </fieldset>
+        <div class="flex flex-wrap justify-end gap-3 pt-4 border-t border-[#E8DCCE]">
+            <button type="button" data-modal-close="<%= modalId %>" class="border border-[#E8DCCE] hover:bg-[#FFEFD6] font-semibold px-4 py-2 rounded-lg cursor-pointer transition-colors duration-150">Annuler</button>
+            <button type="submit" class="bg-[#B91C1C] hover:bg-[#991B1B] text-white font-semibold px-4 py-2 rounded-lg cursor-pointer transition-colors duration-150"><%= isEdit ? 'Enregistrer' : 'Ajouter' %></button>
+        </div>
+    </form>
+</dialog>

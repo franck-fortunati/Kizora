@@ -6,6 +6,7 @@ import authRoute from './src/routes/authRoute.js';
 import dashboardRoute from './src/routes/dashboardRoute.js'
 import { notFound, errorHandler } from './src/middlewares/errorMiddleware.js';
 import { generateToken, csrfSynchronisedProtection } from './src/middlewares/csrfMiddleware.js';
+import { getArticles } from './src/services/dashboardService.js';
 
 const app = express();
 
@@ -13,7 +14,7 @@ app.use(helmet({
     strictTransportSecurity: process.env.NODE_ENV === 'production',
     contentSecurityPolicy: {
         directives: {
-            'img-src': ["'self'", "data:", "https://www.nautiljon.com"],
+            'img-src': ["'self'", "data:", "https:"],
             'upgrade-insecure-requests':
                 process.env.NODE_ENV === 'production' ? [] : null
         }
@@ -49,12 +50,15 @@ app.use((req, res, next) => {
 app.set('view engine', 'ejs');
 app.set('views', './src/views');
 
-app.get('/', (req, res, next) => {
+app.get('/', async (req, res, next) => {
     try {
+        const articles = await getArticles();
+
         res.render('layout', {
             title: 'Accueil',
             description: 'Découvrez les animés et les actualités de la culture japonaise.',
             page: 'pages/index',
+            articles: articles,
             error: null
         });
     } catch (err) {

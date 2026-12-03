@@ -39,9 +39,9 @@
     <% if (typeof articles !== 'undefined' && articles.length > 0) { %>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <% articles.slice(0, 3).forEach(article => { %>
-                <article class="bg-white rounded-xl shadow-lg border border-[#E8DCCE] overflow-hidden flex flex-col">
+                <article class="bg-white rounded-xl shadow-lg border border-[#E8DCCE] overflow-hidden flex flex-col hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 ease-in-out">
                     <div class="border-b-4 border-[#F40002]">
-                        <img src="<%= article.image || '/images/hero-animes.png' %>" alt="" class="w-full h-52 object-cover" loading="lazy">
+                        <img src="<%= article.cover || '/images/hero-animes.png' %>" alt="Illustration de <%= article.title %>" class="w-full h-52 object-cover" loading="lazy">
                     </div>
                     <div class="p-6 flex flex-col flex-1 gap-3">
                         <div class="flex flex-wrap items-center gap-2 text-xs text-[#6B625B]">
@@ -50,7 +50,7 @@
                             <time><%= new Date(article.created_at).toLocaleDateString('fr-FR') %></time>
                         </div>
                         <h3 class="font-serif font-bold text-2xl"><%= article.title %></h3>
-                        <p class="text-[#6B625B] leading-relaxed line-clamp-3"><%= article.content %></p>
+                        <p class="text-[#6B625B] whitespace-pre-line leading-relaxed line-clamp-3"><%= article.content %></p>
                         <a href="/actuality/<%= article.id %>" class="flex items-center gap-2 text-[#B91C1C] hover:text-[#F40002] font-bold mt-auto pt-3 transition-colors duration-150">
                             Lire l'article
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"

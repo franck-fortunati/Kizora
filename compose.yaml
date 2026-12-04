@@ -1,0 +1,40 @@
+services:
+    app:
+        build: .
+        container_name: kizora-app
+        ports:
+            - "127.0.0.1:8080:8080"
+        environment:
+            PORT: 8080
+            NODE_ENV: development
+            DB_HOST: db
+            DB_USER: ${DB_USER}
+            DB_PASSWORD: ${DB_PASSWORD}
+            DB_NAME: ${DB_NAME}
+            SESSION_SECRET: ${SESSION_SECRET}
+            CONTACT_EMAIL: ${CONTACT_EMAIL:-}
+        depends_on:
+            db:
+                condition: service_healthy
+        restart: unless-stopped
+    db:
+      image: mysql:8.0
+      container_name: kizora-db
+      environment:
+          MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+          MYSQL_DATABASE: ${DB_NAME}
+          MYSQL_USER: ${DB_USER}
+          MYSQL_PASSWORD: ${DB_PASSWORD}
+      volumes:
+          - mysql_data:/var/lib/mysql
+          - ./docker/mysql:/docker-entrypoint-initdb.d:ro
+      healthcheck:
+          test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+          interval: 5s
+          timeout: 5s
+          retries: 20
+          start_period: 30s
+      restart: unless-stopped
+
+volumes:
+    mysql_data:

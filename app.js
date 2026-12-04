@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import methodOverride from 'method-override';
 import authRoute from './src/routes/authRoute.js';
 import dashboardRoute from './src/routes/dashboardRoute.js'
+import animeRoute from './src/routes/animeRoute.js'
 import { notFound, errorHandler } from './src/middlewares/errorMiddleware.js';
 import { generateToken, csrfSynchronisedProtection } from './src/middlewares/csrfMiddleware.js';
 import { getArticles } from './src/services/dashboardService.js';
@@ -68,6 +69,7 @@ app.get('/', async (req, res, next) => {
 
 app.use('/auth', authRoute);
 app.use('/dashboard', dashboardRoute)
+app.use('/animes', animeRoute);
 app.use(notFound);
 app.use(errorHandler);
 

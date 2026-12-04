@@ -60,6 +60,11 @@ export const findDuplicateAnime = async (title, japanese_title, animeId) => {
     return result[0]
 };
 
+export const findGenresByAnimeId = async (animeId) => {
+    const [result] = await db.query(`SELECT genres.* FROM genres INNER JOIN animes_genres ON genres.id = animes_genres.genre_id WHERE animes_genres.anime_id = ? ORDER BY genres.id ASC`, [animeId]);
+    return result;
+};
+
 export const addGenre = async (cleanData) => {
     const [result] = await db.query('INSERT INTO genres (name) VALUES (?)', [cleanData]);
     return result;

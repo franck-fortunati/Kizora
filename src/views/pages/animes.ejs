@@ -1,0 +1,102 @@
+<section class="relative w-full overflow-hidden">
+    <img src="/images/banniere-1.png" alt="" class="absolute inset-0 w-full h-full object-cover object-right">
+    <div class="absolute inset-0 bg-[#26211E]/75 lg:bg-transparent lg:bg-linear-to-r from-[#26211E]/90 via-[#26211E]/40 to-transparent"></div>
+    <div class="relative max-w-[1400px] mx-auto px-6 py-10 min-h-[250px] flex items-center text-white">
+        <div class="w-full lg:w-1/2 space-y-4">
+            <div class="flex items-center gap-4">
+                <div class="w-10 h-1 bg-[#F40002]"></div>
+                <p class="uppercase tracking-widest font-semibold text-sm">L'univers Kizora</p>
+                <div class="w-10 h-1 bg-[#F40002]"></div>
+            </div>
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-serif font-bold tracking-tight">Catalogue Animés</h1>
+            <p class="text-base lg:text-lg leading-relaxed">Explorez notre collection d'animés et trouvez votre prochaine série.</p>
+        </div>
+    </div>
+</section>
+<section class="max-w-[1400px] mx-auto px-6 py-10 space-y-6">
+    <% if (animes.length > 0) { %>
+        <div class="flex items-center justify-between gap-3">
+            <h2 class="text-2xl font-serif font-bold">Tous les animés</h2>
+            <p class="text-sm text-[#6B625B]"><%= pagination.totalItems %> animé(s)</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <% animes.forEach(anime => { %>
+                <a href="/animes/<%= anime.id %>" class="bg-white rounded-xl shadow-lg border border-[#E8DCCE] overflow-hidden flex flex-col hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 ease-in-out">
+                    <div class="border-b-4 border-[#F40002]">
+                        <img src="<%= anime.cover || '/images/hero-animes.png' %>" alt="Affiche de <%= anime.title %>" class="w-full h-52 object-cover" loading="lazy">
+                    </div>
+                    <div class="p-4 flex flex-col flex-1 gap-4">
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <h3 class="font-bold text-xl"><%= anime.title %></h3>
+                                <% if (anime.japanese_title) { %>
+                                    <p class="text-xs text-[#6B625B]"><%= anime.japanese_title %></p>
+                                <% } %>
+                            </div>
+                            <div class="flex flex-col gap-2 text-xs text-[#6B625B] whitespace-nowrap">
+                                <div class="flex items-center gap-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar-days text-[#B91C1C]">
+                                        <path d="M8 2v4" />
+                                        <path d="M16 2v4" />
+                                        <rect width="18" height="18" x="3" y="4" rx="2" />
+                                        <path d="M3 10h18" />
+                                        <path d="M8 14h.01" />
+                                        <path d="M12 14h.01" />
+                                        <path d="M16 14h.01" />
+                                        <path d="M8 18h.01" />
+                                        <path d="M12 18h.01" />
+                                        <path d="M16 18h.01" />
+                                    </svg>
+                                    <span><%= anime.start_date ? new Date(anime.start_date).getFullYear() : '—' %></span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-monitor text-[#B91C1C]">
+                                        <rect width="20" height="14" x="2" y="3" rx="2" />
+                                        <path d="M8 21h8" />
+                                        <path d="M12 17v4" />
+                                    </svg>
+                                    <span><%= anime.episode_count != null ? anime.episode_count + ' eps' : '—' %></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <% if (anime.status === 'finished') { %>
+                                <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-semibold">Terminé</span>
+                            <% } else if (anime.status === 'current') { %>
+                                <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-semibold">En cours</span>
+                            <% } else if (anime.status === 'upcoming' || anime.status === 'unreleased' || anime.status === 'tba') { %>
+                                <span class="bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-xs font-semibold">À venir</span>
+                            <% } else { %>
+                                <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-xs font-semibold"><%= anime.status %></span>
+                            <% } %>
+                        </div>
+                        <p class="text-sm text-[#6B625B] leading-relaxed line-clamp-3"><%= anime.synopsis || 'Aucun synopsis disponible.' %></p>
+                        <div class="flex items-center gap-2 text-[#B91C1C] font-semibold text-sm mt-auto pt-2">
+                            Découvrir l'animé
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right">
+                                <path d="M5 12h14" />
+                                <path d="m12 5 7 7-7 7" />
+                            </svg>
+                        </div>
+                    </div>
+                </a>
+            <% }); %>
+        </div>
+        <%- include('../partials/pagination', { pagination: pagination, basePath: '/animes' }) %>
+    <% } else { %>
+        <div class="bg-white border border-[#E8DCCE] rounded-xl shadow-lg p-12 flex flex-col items-center justify-center gap-4 text-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clapperboard text-[#B91C1C]">
+                <path d="M4 11h16a1 1 0 0 1 1 1v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a1 1 0 0 1 1-1Z" />
+                <path d="m3 11 18-5-1-3L2 8l1 3Z" />
+                <path d="m7 6 2 3" />
+                <path d="m13 4 2 3" />
+            </svg>
+            <h3 class="font-bold text-xl">Aucun animé pour le moment</h3>
+            <p class="text-[#6B625B]">Retrouvez prochainement vos animés préférés sur Kizora.</p>
+        </div>
+    <% } %>
+</section>

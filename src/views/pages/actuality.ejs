@@ -1,0 +1,61 @@
+<section class="relative w-full overflow-hidden">
+    <img src="/images/banniere-3.png" alt="" class="absolute inset-0 w-full h-full object-cover object-right">
+    <div class="absolute inset-0 bg-[#26211E]/75 lg:bg-transparent lg:bg-linear-to-r from-[#26211E]/90 via-[#26211E]/40 to-transparent"></div>
+    <div class="relative max-w-[1400px] mx-auto px-6 py-10 min-h-[250px] flex items-center text-white">
+        <div class="w-full lg:w-1/2 space-y-4">
+            <div class="flex items-center gap-4">
+                <div class="w-10 h-1 bg-[#F40002]"></div>
+                <p class="uppercase tracking-widest font-semibold text-sm">L'univers Kizora</p>
+            </div>
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-serif font-bold tracking-tight">Actualités</h1>
+            <p class="text-base lg:text-lg leading-relaxed">Retrouvez toute l'actualité de l'animation japonaise.</p>
+        </div>
+    </div>
+</section>
+<section class="max-w-[1400px] mx-auto px-6 py-10 space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+        <h2 class="text-3xl md:text-4xl font-serif font-bold border-l-4 border-[#F40002] pl-4">Toutes les actualités</h2>
+        <p class="text-sm text-[#6B625B]"><%= pagination.totalItems %> actualité(s)</p>
+    </div>
+    <% if (articles.length > 0) { %>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <% articles.forEach(article => { %>
+                <article class="bg-white rounded-xl shadow-lg border border-[#E8DCCE] overflow-hidden flex flex-col hover:-translate-y-2 hover:shadow-2xl transition-all duration-300 ease-in-out">
+                    <div class="border-b-4 border-[#F40002]">
+                        <img src="<%= article.cover || '/images/hero-animes.png' %>" alt="Illustration de <%= article.title %>" class="w-full h-52 object-cover" loading="lazy">
+                    </div>
+                    <div class="p-6 flex flex-col flex-1 gap-3">
+                        <div class="flex flex-wrap items-center gap-2 text-xs text-[#6B625B]">
+                            <p>Par <%= article.pseudo || 'Auteur anonyme' %></p>
+                            <span>•</span>
+                            <time><%= new Date(article.created_at).toLocaleDateString('fr-FR') %></time>
+                        </div>
+                        <h3 class="font-serif font-bold text-2xl"><%= article.title %></h3>
+                        <p class="text-[#6B625B] whitespace-pre-line leading-relaxed line-clamp-3"><%= article.content %></p>
+                        <a href="/actuality/<%= article.id %>" class="flex items-center gap-2 text-[#B91C1C] hover:text-[#F40002] font-bold mt-auto pt-3 transition-colors duration-150">
+                            Lire l'article
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right">
+                                <path d="M5 12h14" />
+                                <path d="m12 5 7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+                </article>
+            <% }); %>
+        </div>
+        <%- include('../partials/pagination', { pagination: pagination, basePath: '/actuality' }) %>
+    <% } else { %>
+        <div class="bg-white border border-[#E8DCCE] rounded-xl shadow-lg p-12 flex flex-col items-center justify-center gap-4 text-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-newspaper text-[#B91C1C]">
+                <path d="M15 18h-5" />
+                <path d="M18 14h-8" />
+                <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2" />
+                <rect width="8" height="4" x="10" y="6" rx="1" />
+            </svg>
+            <h3 class="font-bold text-xl">Aucune actualité pour le moment</h3>
+            <p class="text-[#6B625B]">Retrouvez prochainement toutes les dernières actualités de l'animation japonaise sur Kizora.</p>
+        </div>
+    <% } %>
+</section>

@@ -11,6 +11,7 @@ import {
     findAnimeByName,
     findGenreById,
     findAnimeById,
+    findArticleById,
     findDuplicateAnime,
     findGenresByAnimeId,
     addGenre,
@@ -79,6 +80,22 @@ export const getGenres = async () => {
 export const getArticles = async () => {
     const findArticles = await findAllArticles();
     return findArticles;
+};
+
+export const getArticleById = async (articleId) => {
+    const articleIdNumber = Number(articleId);
+
+    if (!Number.isSafeInteger(articleIdNumber) || articleIdNumber <= 0) {
+        throw new AppError('Identifiant invalide.', 400);
+    };
+
+    const article = await findArticleById(articleIdNumber);
+
+    if (!article) {
+        throw new AppError('Article introuvable.', 404);
+    };
+
+    return article;
 };
 
 export const saveGenre = async (data) => {

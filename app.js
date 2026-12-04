@@ -3,8 +3,9 @@ import session from './src/config/session.js';
 import helmet from 'helmet';
 import methodOverride from 'method-override';
 import authRoute from './src/routes/authRoute.js';
-import dashboardRoute from './src/routes/dashboardRoute.js'
-import animeRoute from './src/routes/animeRoute.js'
+import dashboardRoute from './src/routes/dashboardRoute.js';
+import animeRoute from './src/routes/animeRoute.js';
+import actualityRoute from './src/routes/actualityRoute.js';
 import { notFound, errorHandler } from './src/middlewares/errorMiddleware.js';
 import { generateToken, csrfSynchronisedProtection } from './src/middlewares/csrfMiddleware.js';
 import { getArticles } from './src/services/dashboardService.js';
@@ -67,9 +68,63 @@ app.get('/', async (req, res, next) => {
     };
 });
 
+app.get('/contact', (req, res, next) => {
+    try {
+        res.render('layout', {
+            title: 'Contact',
+            description: 'Contactez Kizora pour toutes vos questions, suggestions ou signalements.',
+            page: 'pages/contact',
+            contactEmail: process.env.CONTACT_EMAIL || null,
+            error: null
+        });
+    } catch (err) {
+        return next(err);
+    };
+});
+
+app.get('/mentions-legales', (req, res, next) => {
+    try {
+        res.render('layout', {
+            title: 'Mentions légales',
+            description: 'Consultez les mentions légales du site Kizora.',
+            page: 'pages/mentionsLegales',
+            error: null
+        });
+    } catch (err) {
+        return next(err);
+    };
+});
+
+app.get('/confidentialite', (req, res, next) => {
+    try {
+        res.render('layout', {
+            title: 'Politique de confidentialité',
+            description: 'Découvrez comment Kizora traite vos données personnelles.',
+            page: 'pages/confidentialite',
+            error: null
+        });
+    } catch (err) {
+        return next(err);
+    };
+});
+
+app.get('/cookies', (req, res, next) => {
+    try {
+        res.render('layout', {
+            title: 'Gestion des cookies',
+            description: 'Découvrez les cookies utilisés sur Kizora.',
+            page: 'pages/cookies',
+            error: null
+        });
+    } catch (err) {
+        return next(err);
+    };
+});
+
 app.use('/auth', authRoute);
 app.use('/dashboard', dashboardRoute)
 app.use('/animes', animeRoute);
+app.use('/actuality', actualityRoute);
 app.use(notFound);
 app.use(errorHandler);
 

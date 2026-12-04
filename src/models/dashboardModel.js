@@ -51,7 +51,7 @@ export const findAnimeById = async (animeId) => {
 };
 
 export const findArticleById = async (articleId) => {
-    const [result] = await db.query('SELECT * FROM articles WHERE id = ?', [articleId]);
+    const [result] = await db.query(`SELECT articles.*, users.pseudo FROM articles LEFT JOIN users ON articles.user_id = users.id WHERE articles.id = ?`, [articleId]);
     return result[0];
 };
 

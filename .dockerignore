@@ -1,0 +1,9 @@
+node_modules
+.git
+.github
+.gitignore
+.env
+.env.*
+docs
+docker/mysql
+npm-debug.log
